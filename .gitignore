@@ -1,0 +1,21 @@
+# Generated build/development files
+.venv/
+venv/
+output/
+build/
+reference/
+*-before-rename/
+__pycache__/
+*.py[cod]
+*.log
+# Deployment configuration and credentials
+**/local/
+**/passwords.conf
+.env
+.env.*
+*.pem
+*.key
+# Editor and operating-system files
+.vscode/
+.DS_Store
+Thumbs.db

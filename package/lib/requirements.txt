@@ -1,0 +1,13 @@
+certifi==2026.10.23
+charset-normalizer==3.5.2
+defusedxml==0.7.1
+deprecation==2.1.0
+idna==3.20
+packaging==26.3
+PySocks==1.7.1
+requests[socks]==2.32.5
+solnlib==7.0.0
+sortedcontainers==2.4.0
+splunk-sdk==2.1.1
+splunktaucclib==8.2.0
+urllib3==1.26.20
