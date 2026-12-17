@@ -3,7 +3,8 @@
 **App ID:** `TA-solarwinds-orion`  
 **Version:** `2.0.0`
 
-This independently maintained app updates the now archived [Splunk Add-on for SolarWinds, Splunkbase app 3584](https://splunkbase.splunk.com/app/3584/). It is a UCC rewrite of the supplied `solarwinds-add-on-for-splunk_120.tgz` package, with versioning starting at 2.0.0.
+This independently maintained app updates the now archived [Splunk Add-on for SolarWinds, Splunkbase app 3584](https://splunkbase.splunk.com/app/3584/). 
+It is a UCC rewrite with versioning starting at 2.0.0
 
 ## What is included
 
@@ -23,7 +24,8 @@ Inputs is the app landing page. Configuration and Search remain available in nav
 | SolarWinds Node Inventory | Collects a paged snapshot from `Orion.Nodes` | 43,200 seconds (12 hours) | `solarwinds:nodes` |
 | SolarWinds Alerts | Collects new records from `Orion.Events`, using a checkpoint | 300 seconds (5 minutes) | `solarwinds:alerts` |
 
-Intervals are configurable per input. The Alerts input retains the original add-on's naming: it collects **Orion events**, rather than the `Orion.AlertActive` entity. Inventory excludes the SNMP `Community` and `RWCommunity` fields. Status values are collected as numeric SolarWinds values; this release does not include a status-name or colour lookup.
+Intervals are configurable per input. The Alerts input retains the original add-on's naming: it collects **Orion events**, rather than the `Orion.AlertActive` entity. 
+Inventory excludes the SNMP `Community` and `RWCommunity` fields. Status values are collected as numeric SolarWinds values; this release does not include a status-name or colour lookup.
 
 ## Install and configure
 
