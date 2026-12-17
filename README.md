@@ -105,5 +105,5 @@ Deploy parsing props to the parsing tier and search-time JSON extraction to sear
 
 ## Build and validation
 
-The app targets Splunk 10.x with Python 3.9/3.13 compatibility. See [VALIDATION.md](VALIDATION.md) for tested runtimes, AppInspect warnings and integration-test limits. 
-Passing local AppInspect does not constitute official Splunk Cloud approval or guarantee compatibility with future platform releases. Live SWIS access and indexed data must be validated in the target environment.
+The app targets Splunk 10.x with Python 3.9/3.13 compatibility. 
+Passed AppInspect but does not constitute official Splunk Cloud approval or guarantee compatibility with future platform releases. Live SWIS access and indexed data must be validated in the target environment.
