@@ -29,7 +29,7 @@ Inventory excludes the SNMP `Community` and `RWCommunity` fields. Status values 
 
 ## Install and configure
 
-1. Install `build/TA-solarwinds-orion-2.0.0.tar.gz` on a full Splunk Enterprise collector/heavy forwarder or an appropriate Splunk Cloud input tier. The installable archive contains the generated UCC interface, handlers and Python dependencies. Universal Forwarders cannot host this Python/UCC app.
+1. Install `TA-solarwinds-orion-2.0.0.tar.gz` on a full Splunk Enterprise collector/heavy forwarder or an appropriate Splunk Cloud input tier. The installable archive contains the generated UCC interface, handlers and Python dependencies. Universal Forwarders cannot host this Python/UCC app.
 2. Open **Apps > Solarwinds Orion Add-on for Splunk > Configuration** and create a SolarWinds account with permission to query the required SWIS entities.
 3. Under the add-on settings, enter the SWIS hostname or IP address and port. The default port is **17774**; use the port exposed by your SolarWinds deployment (older deployments may use 17778).
 4. Configure TLS trust. Certificate verification is enabled by default. For a private CA, set the optional PEM CA bundle path on the collector. A CA bundle path takes precedence over the verification checkbox. Configure a proxy if needed.
@@ -105,19 +105,5 @@ Deploy parsing props to the parsing tier and search-time JSON extraction to sear
 
 ## Build and validation
 
-Run the commands below on Linux or inside WSL on Windows, using the repository directory. The installable app archive and checksum are also included in `dist/`; the saved local inspection report is in `validation/appinspect.json`.
-
-```sh
-cd TA-solarwinds-orion
-python3 -m venv .venv
-.venv/bin/pip install -r requirements-dev.txt
-.venv/bin/python scripts/build.py
-```
-
-Install the archive from `build/`, rather than the source `package/` directory. The build generates the UCC interface and handlers, bundles pinned Python dependencies, runs the collector regression tests, packages the app and runs local AppInspect. It rejects failures, errors and future failures. UCC 6.6.0 uses a pip option removed in newer releases, so `build-constraints.txt` pins pip 25.3.
-
-The app targets Splunk 10.x with Python 3.9/3.13 compatibility. See [VALIDATION.md](VALIDATION.md) for tested runtimes, AppInspect warnings and integration-test limits. Passing local AppInspect does not constitute official Splunk Cloud approval or guarantee compatibility with future platform releases. Live SWIS access and indexed data must be validated in the target environment.
-
-## Source and notices
-
-The supplied archive is retained under `reference/` and excluded from the installable app. [SOURCE.md](SOURCE.md) records its checksum and provenance. The original package supplied no top-level explicit license grant; confirm redistribution rights before publishing that material. Bundled third-party libraries and UCC-generated assets retain their existing license notices. No broad license grant for the original add-on material is asserted here.
+The app targets Splunk 10.x with Python 3.9/3.13 compatibility. See [VALIDATION.md](VALIDATION.md) for tested runtimes, AppInspect warnings and integration-test limits. 
+Passing local AppInspect does not constitute official Splunk Cloud approval or guarantee compatibility with future platform releases. Live SWIS access and indexed data must be validated in the target environment.
