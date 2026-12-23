@@ -424,9 +424,13 @@
                         {
                             "field": "query",
                             "label": "Query",
-                            "help": "Enter any SolarWinds query you would like Splunk to ingest ",
+                            "help": "Paste or type a SolarWinds query. Line breaks and indentation are preserved in the editor.",
                             "required": true,
-                            "type": "text",
+                            "type": "textarea",
+                            "options": {
+                                "rowsMin": 8,
+                                "rowsMax": 24
+                            },
                             "defaultValue": "SELECT Caption AS NodeName, IPAddress FROM Orion.Nodes",
                             "validators": [
                                 {
