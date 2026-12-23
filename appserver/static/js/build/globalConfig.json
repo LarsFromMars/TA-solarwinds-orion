@@ -3,14 +3,14 @@
         "name": "TA-solarwinds-orion",
         "restRoot": "ta_solarwinds_orion",
         "displayName": "Solarwinds Orion Add-on for Splunk",
-        "version": "2.0.0",
+        "version": "2.0.2",
         "schemaVersion": "0.0.10",
         "supportedThemes": [
             "light",
             "dark"
         ],
         "defaultView": "inputs",
-        "checkForUpdates": false,
+        "checkForUpdates": true,
         "_uccVersion": "6.6.0"
     },
     "pages": {
@@ -269,6 +269,7 @@
                         {
                             "field": "verify_tls",
                             "label": "Verify TLS certificate",
+                            "help": "Keep verification enabled. For a private certificate authority, supply its PEM bundle below.",
                             "type": "checkbox",
                             "defaultValue": true
                         },

@@ -1,7 +1,7 @@
 # Solarwinds Orion Add-on for Splunk
 
 **App ID:** `TA-solarwinds-orion`  
-**Version:** `2.0.0`
+**Version:** `2.0.2`
 
 This independently maintained app updates the now archived [Splunk Add-on for SolarWinds, Splunkbase app 3584](https://splunkbase.splunk.com/app/3584/). 
 It is a UCC rewrite with versioning starting at 2.0.0
@@ -29,7 +29,7 @@ Inventory excludes the SNMP `Community` and `RWCommunity` fields. Status values 
 
 ## Install and configure
 
-1. Install `TA-solarwinds-orion-2.0.0.tar.gz` on a full Splunk Enterprise collector/heavy forwarder or an appropriate Splunk Cloud input tier. The installable archive contains the generated UCC interface, handlers and Python dependencies. Universal Forwarders cannot host this Python/UCC app.
+1. Install `TA-solarwinds-orion-2.0.2.tar.gz` on a full Splunk Enterprise collector/heavy forwarder or an appropriate Splunk Cloud input tier. The installable archive contains the generated UCC interface, handlers and Python dependencies. Universal Forwarders cannot host this Python/UCC app.
 2. Open **Apps > Solarwinds Orion Add-on for Splunk > Configuration** and create a SolarWinds account with permission to query the required SWIS entities.
 3. Under the add-on settings, enter the SWIS hostname or IP address and port. The default port is **17774**; use the port exposed by your SolarWinds deployment (older deployments may use 17778).
 4. Configure TLS trust. Certificate verification is enabled by default. For a private CA, set the optional PEM CA bundle path on the collector. A CA bundle path takes precedence over the verification checkbox. Configure a proxy if needed.
@@ -105,5 +105,30 @@ Deploy parsing props to the parsing tier and search-time JSON extraction to sear
 
 ## Build and validation
 
-The app targets Splunk 10.x with Python 3.9/3.13 compatibility. 
-Passed AppInspect but does not constitute official Splunk Cloud approval or guarantee compatibility with future platform releases. Live SWIS access and indexed data must be validated in the target environment.
+The standard package supports Python 3.9 and 3.13 with Splunk SDK 2.1.1. The
+`-py313` package uses SDK 3.0.2 and requires Python 3.13 for both modular
+inputs and REST handlers. Install only one variant on a given collector.
+
+Local AppInspect results do not constitute Splunk Cloud approval. Verify live
+SWIS access and indexed data in the target environment. On Victoria, configure
+inputs on the collection tier. The app does not require its input defaults on
+indexers.
+
+### 2.0.2 packaging
+
+Run `python tools/package_app.py` from a Git checkout. For Python 3.13 only,
+add `--sdk-wheel path/to/splunk_sdk-3.0.2-py3-none-any.whl`. Submit the
+resulting archive from `release/` directly. Packaging an installed copy can
+include local settings and compiled Python files. The builder checks both
+update settings and rejects runtime files. Public builds enable update checks.
+
+### 2.0.1 changes
+
+- The query editor accepts multiple lines and preserves pasted indentation.
+- Empty or unrecognised TLS settings keep certificate verification enabled.
+  Explicitly disabling verification generates a collector warning.
+- The UCC 6.6.0 loader uses static HTML. The generated header selector and
+  template path can trigger AppInspect warnings. Test Inputs and Configuration
+  after a Splunk Web upgrade.
+- The bundled PySocks documentation uses localhost for the example proxy.
+  Its license and runtime code are unchanged.

@@ -4,8 +4,8 @@
     "info": {
         "author": [
             {
-                "company": AC3,
-                "email": andy@esky.id.au,
+                "company": "AC3",
+                "email": "andy@esky.id.au",
                 "name": "Andy Erskine"
             }
         ],
@@ -21,11 +21,11 @@
         "id": {
             "group": null,
             "name": "TA-solarwinds-orion",
-            "version": "2.0.0"
+            "version": "2.0.2"
         },
         "license": {
             "name": "Third-party notices",
-            "text": "README.txt",
+            "text": "README.md",
             "uri": null
         },
         "privacyPolicy": {
@@ -36,7 +36,7 @@
         "releaseDate": null,
         "releaseNotes": {
             "name": "README",
-            "text": "README.txt",
+            "text": "README.md",
             "uri": ""
         },
         "title": "Solarwinds Orion Add-on for Splunk"

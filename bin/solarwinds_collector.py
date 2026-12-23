@@ -62,6 +62,14 @@ def validate(definition, kind):
         raise ValueError('Enter a SWQL query')
 
 
+def swis_tls_verification(settings):
+    bundle = (settings.get('ca_bundle') or '').strip()
+    if bundle:
+        return bundle
+    # Missing, blank or unrecognised values must not disable verification.
+    return str(settings.get('verify_tls')).strip().lower() not in ('0', 'false', 'no', 'off')
+
+
 def request_rows(session, url, query, parameters=None, verify=True):
     response = session.post(url, json={'query': query, 'parameters': parameters or {}},
                             verify=verify, timeout=(10, 60), allow_redirects=False)
@@ -189,7 +197,9 @@ def collect(inputs, writer, kind):
             account_name = item.get('global_account' if kind == 'solarwinds_query' else 'solarwinds_account')
             account = accounts.get_conf(ROOT + '_account').get(account_name)
             url = endpoint(settings)
-            verify = settings.get('ca_bundle') or enabled(settings.get('verify_tls', '1'))
+            verify = swis_tls_verification(settings)
+            if verify is False:
+                logger.warning('SWIS certificate verification is disabled. Configure a trusted CA bundle or enable Verify TLS certificate.')
             identity = name + '|' + url + '|' + str(account_name)
             checkpoint = Checkpoint(inputs.metadata['checkpoint_dir'], identity)
             with requests.Session() as session:
